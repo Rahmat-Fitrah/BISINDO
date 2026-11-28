@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang — SignTo3D</title>
+    <meta name="description" content="Tentang SignTo3D, misi aksesibilitas, dan teknologi avatar 3D penerjemah bahasa isyarat.">
+    
+    <!-- Favicon / Logo Tab Web -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/images/favicon-192x192.png">
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <meta name="theme-color" content="#2563EB">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="about-layout">
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo">
+                <i data-lucide="hand-metal"></i>
+            </div>
+            <div class="nav-brand-text">Sign<span>To3D</span></div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="studio.html">Studio 3D</a></li>
+            <li><a href="dictionary.html">Kamus Isyarat</a></li>
+            <li><a href="history.html">Riwayat</a></li>
+            <li><a href="about.html" class="active">Tentang</a></li>
+        </ul>
+
+        <div class="nav-auth">
+            <a href="studio.html" class="btn btn-primary btn-sm">
+                <i data-lucide="sparkles"></i> Coba Studio
+            </a>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <header class="about-hero">
+        <div class="container">
+            <h1>Tentang SignTo3D</h1>
+            <p>Menghubungkan dunia mendengar dan dunia Tuli melalui visualisasi animasi 3D interaktif yang inklusif.</p>
+        </div>
+    </header>
+
+    <!-- Content Section -->
+    <section class="section section-dark" id="bisindo">
+        <div class="container" style="max-width: 900px;">
+            <div class="card card-glass" style="margin-bottom: 2rem;">
+                <h2 style="color: white; margin-bottom: 1rem; font-size: 1.6rem;">Mengenal Bahasa Isyarat di Indonesia</h2>
+                <p style="color: var(--gray-300); line-height: 1.8; margin-bottom: 1rem;">
+                    Di Indonesia terdapat dua sistem isyarat utama:
+                </p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+                    <div style="background: rgba(255, 255, 255, 0.05); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <h3 style="color: var(--primary-300); margin-bottom: 0.5rem;">BISINDO</h3>
+                        <p style="color: var(--gray-400); font-size: 0.9rem; line-height: 1.6;">
+                            <strong>Bahasa Isyarat Indonesia</strong> merupakan bahasa alami yang lahir, hidup, dan berkembang secara kultural dalam komunitas Tuli Indonesia. BISINDO memiliki tata bahasa tersendiri (urutan topik-komentar).
+                        </p>
+                    </div>
+                    <div style="background: rgba(255, 255, 255, 0.05); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <h3 style="color: var(--purple-300); margin-bottom: 0.5rem;">SIBI</h3>
+                        <p style="color: var(--gray-400); font-size: 0.9rem; line-height: 1.6;">
+                            <strong>Sistem Isyarat Bahasa Indonesia</strong> adalah sistem kodifikasi resmi buatan yang mengikuti struktur tata bahasa lisan Indonesia (Subjek-Verba-Objek) dengan imbuhan awalan/akhiran.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-glass" id="tech">
+                <h2 style="color: white; margin-bottom: 1rem; font-size: 1.6rem;">Teknologi yang Digunakan</h2>
+                <ul style="color: var(--gray-300); line-height: 1.8; padding-left: 1.5rem;">
+                    <li><strong>Three.js</strong> — Engine grafis WebGL untuk me-render avatar 3D dan animasi skeletal/prosedural langsung di peramban tanpa plug-in tambahan.</li>
+                    <li><strong>PHP 8+ & PDO</strong> — Backend API yang modular untuk tokenisasi kalimat, pencocokan frasa bahasa isyarat, dan pemetaan keyframe.</li>
+                    <li><strong>MySQL</strong> — Basis data terstruktur untuk ribuan kosakata kamus isyarat dan metadata animasi.</li>
+                    <li><strong>Desain Modern</strong> — Antarmuka responsif dengan skema warna ramah mata, glassmorphism, dan kontrol timeline interaktif.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom" style="border: none; padding-top: 0;">
+                <p>&copy; 2026 SignTo3D. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignTo3D — Penerjemah Teks ke Bahasa Isyarat Avatar 3D</title>
+    <meta name="description" content="Platform AI penerjemah teks ke animasi bahasa isyarat (BISINDO/SIBI) dalam bentuk avatar 3D interaktif secara realtime.">
+    
+    <!-- Favicon / Logo Tab Web -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/images/favicon-192x192.png">
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <meta name="theme-color" content="#2563EB">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Three.js (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css?v=20261125_03">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo">
+                <i data-lucide="hand-metal"></i>
+            </div>
+            <div class="nav-brand-text">Sign<span>To3D</span></div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Beranda</a></li>
+            <li><a href="studio.html">Studio 3D</a></li>
+            <li><a href="dictionary.html">Kamus Isyarat</a></li>
+            <li><a href="history.html">Riwayat</a></li>
+            <li><a href="about.html">Tentang</a></li>
+        </ul>
+
+        <div class="nav-auth">
+            <a href="login.html" class="btn btn-outline btn-sm">Masuk</a>
+            <a href="studio.html" class="btn btn-primary btn-sm">
+                <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i>
+                Mulai Coba
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Inovasi Aksesibilitas Digital & AI
+            </div>
+            <h1>
+                Terjemahkan Teks ke <br>
+                <span class="gradient-text">Bahasa Isyarat 3D</span>
+            </h1>
+            <p class="hero-subtitle">
+                Jembatani komunikasi inklusif dengan avatar 3D yang dapat memperagakan bahasa isyarat Indonesia (BISINDO & SIBI) secara akurat, ekspresif, dan realtime.
+            </p>
+            <div class="hero-actions">
+                <a href="studio.html" class="btn btn-primary btn-lg">
+                    <i data-lucide="play-circle"></i> Buka Studio Animasi
+                </a>
+                <a href="dictionary.html" class="btn btn-outline btn-lg">
+                    <i data-lucide="book-open"></i> Jelajahi Kamus
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Fitur Unggulan</span>
+                <h2>Teknologi Modern untuk Inklusivitas</h2>
+                <p>Kombinasi animasi 3D realtime Three.js dan kamus bahasa isyarat terstruktur.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="card card-glass">
+                    <div class="card-icon">
+                        <i data-lucide="user-check"></i>
+                    </div>
+                    <h3>Avatar 3D Ekspresif</h3>
+                    <p>Avatar humanoid interaktif dengan artikulasi tangan, jari, lengan, serta postur kepala yang dapat dilihat dari berbagai sudut kamera 360°.</p>
+                </div>
+
+                <div class="card card-glass">
+                    <div class="card-icon">
+                        <i data-lucide="languages"></i>
+                    </div>
+                    <h3>Dukungan BISINDO & SIBI</h3>
+                    <p>Mendukung Bahasa Isyarat Indonesia (BISINDO) alami berbasis topik-komentar serta Sistem Isyarat Bahasa Indonesia (SIBI).</p>
+                </div>
+
+                <div class="card card-glass">
+                    <div class="card-icon">
+                        <i data-lucide="activity"></i>
+                    </div>
+                    <h3>Timeline & Kontrol Kecepatan</h3>
+                    <p>Pantau setiap kata dalam animasi secara bertahap pada timeline interaktif. Atur kecepatan gerak mulai dari 0.5x hingga 2x.</p>
+                </div>
+
+                <div class="card card-glass">
+                    <div class="card-icon">
+                        <i data-lucide="book-marked"></i>
+                    </div>
+                    <h3>Kamus Isyarat Komprehensif</h3>
+                    <p>Akses ribuan kosakata bahasa isyarat lengkap dengan visualisasi gerakan, kategori kata, dan panduan peragaan.</p>
+                </div>
+
+                <div class="card card-glass">
+                    <div class="card-icon">
+                        <i data-lucide="history"></i>
+                    </div>
+                    <h3>Riwayat Terjemahan</h3>
+                    <p>Simpan terjemahan kalimat Anda dan putar kembali animasi kapan saja tanpa perlu mengetik ulang kata per kata.</p>
+                </div>
+
+                <div class="card card-glass">
+                    <div class="card-icon">
+                        <i data-lucide="cpu"></i>
+                    </div>
+                    <h3>Arsitektur AI Terbuka</h3>
+                    <p>Didukung backend modular PHP + MySQL yang siap diintegrasikan dengan model NLP/Transformer untuk ekspansi di masa mendatang.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section section-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Cara Kerja</span>
+                <h2>Mudah Digunakan dalam 3 Langkah</h2>
+                <p>Dari teks kalimat menjadi gerakan isyarat avatar hanya dalam hitungan detik.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card card">
+                    <div class="step-number">1</div>
+                    <h3>Tulis Kalimat</h3>
+                    <p>Ketik kata atau kalimat dalam bahasa Indonesia pada studio penerjemah, lalu pilih bahasa isyarat yang diinginkan.</p>
+                </div>
+
+                <div class="step-card card">
+                    <div class="step-number">2</div>
+                    <h3>Pemrosesan Linguistik</h3>
+                    <p>Sistem memetakan frasa dan kata ke basis data keyframe animasi gerakan tangan dan tubuh yang terstandarisasi.</p>
+                </div>
+
+                <div class="step-card card">
+                    <div class="step-number">3</div>
+                    <h3>Avatar Memperagakan</h3>
+                    <p>Avatar 3D secara mulus memainkan rangkaian isyarat. Anda dapat memutar, memperbesar, atau memperlambat gerakan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section section-dark" style="text-align: center; background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);">
+        <div class="container" style="max-width: 800px;">
+            <h2 style="color: white; font-size: 2.2rem; margin-bottom: 1rem;">Siap Memulai Komunikasi Inklusif?</h2>
+            <p style="color: var(--gray-300); font-size: 1.1rem; margin-bottom: 2rem;">
+                Coba langsung penerjemahan teks ke isyarat avatar 3D sekarang juga di studio interaktif kami.
+            </p>
+            <a href="studio.html" class="btn btn-primary btn-lg">
+                <i data-lucide="sparkles"></i> Buka Studio SignTo3D Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom" style="border: none; padding-top: 0; margin-top: 0;">
+                <p>&copy; 2026 SignTo3D. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 30) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

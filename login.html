@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk — SignTo3D</title>
+    <meta name="description" content="Masuk ke akun SignTo3D.">
+    
+    <!-- Favicon / Logo Tab Web -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/images/favicon-192x192.png">
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <meta name="theme-color" content="#2563EB">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-layout">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="nav-brand" style="justify-content: center; margin-bottom: 1.5rem;">
+                <div class="nav-logo"><i data-lucide="hand-metal"></i></div>
+                <div class="nav-brand-text">Sign<span>To3D</span></div>
+            </div>
+            <h1>Selamat Datang Kembali</h1>
+            <p>Masuk untuk menyimpan riwayat terjemahan Anda</p>
+        </div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username">Username atau Email</label>
+                <input type="text" id="username" class="form-input" placeholder="Masukkan username" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Kata Sandi</label>
+                <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit">
+                Masuk ke Akun
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Belum punya akun? <a href="register.html">Daftar sekarang</a>
+            <div style="margin-top: 1rem;">
+                <a href="studio.html" style="color: var(--gray-400); font-size: 0.85rem;">&larr; Lewati & Masuk Sebagai Tamu</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Redirect to studio
+            window.location.href = 'studio.html';
+        });
+    </script>
+</body>
+</html>

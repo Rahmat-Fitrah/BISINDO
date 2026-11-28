@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Animasi 3D — SignTo3D</title>
+    <meta name="description" content="Studio penerjemah teks ke animasi avatar 3D bahasa isyarat BISINDO realtime.">
+
+    <!-- Favicon / Logo Tab Web -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/images/favicon-192x192.png">
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <meta name="theme-color" content="#2563EB">
+
+    <!-- Anti-cache Headers -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Three.js (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css?v=20261127_02">
+</head>
+
+<body class="studio-layout">
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo">
+                <i data-lucide="hand-metal"></i>
+            </div>
+            <div class="nav-brand-text">Sign<span>To3D</span></div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="studio.html" class="active">Studio 3D</a></li>
+            <li><a href="dictionary.html">Kamus Isyarat</a></li>
+            <li><a href="history.html">Riwayat</a></li>
+            <li><a href="about.html">Tentang</a></li>
+        </ul>
+
+        <div class="nav-auth">
+            <a href="login.html" class="btn btn-outline btn-sm">Masuk</a>
+        </div>
+    </nav>
+
+    <!-- Studio Content -->
+    <main class="studio-container">
+        <div class="studio-grid">
+            <!-- Left Column: Input & Results -->
+            <div class="studio-left">
+                <div class="input-panel">
+                    <h2>Studio Penerjemah</h2>
+                    <p class="subtitle">Ketik teks untuk melihat avatar 3D memperagakan gerakan isyarat.</p>
+
+                    <!-- Language Selector -->
+                    <div class="language-select">
+                        <button type="button" class="lang-option active" data-lang="BISINDO">
+                            <strong>BISINDO</strong> (Alami)
+                        </button>
+                        <button type="button" class="lang-option" data-lang="SIBI">
+                            <strong>SIBI</strong> (Formal)
+                        </button>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="text-input-wrapper">
+                        <textarea id="translate-input" class="text-input" maxlength="500"
+                            placeholder="Contoh: Halo saya Budi / Kamu mau minum? / Selamat pagi..."
+                            rows="4">Halo, saya Prof Hanan</textarea>
+                        <div class="char-count"><span id="char-count">15</span>/500</div>
+                    </div>
+
+                    <!-- Example Chips -->
+                    <div class="example-sentences">
+                        <label>Contoh Kalimat BISINDO Cepat:</label>
+                        <div class="example-chips">
+                            <button type="button" class="example-chip">Halo, saya Prof Hanan</button>
+                            <button type="button" class="example-chip">Selamat pagi, kamu baik?</button>
+                            <button type="button" class="example-chip">Terima kasih </button>
+                            <button type="button" class="example-chip">Kamu mau minum?</button>
+                            <button type="button" class="example-chip">Saya lapar</button>
+                            <button type="button" class="example-chip">Saya senang ketemu kamu</button>
+                            <button type="button" class="example-chip">Kamu pulang kapan</button>
+                            <button type="button" class="example-chip">Saya mau tidur</button>
+                            <button type="button" class="example-chip">Kami belajar BISINDO</button>
+                            <button type="button" class="example-chip">Ayah kerja kantor</button>
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button type="button" id="btn-translate" class="btn btn-primary generate-btn">
+                        <i data-lucide="sparkles"></i> Terjemahkan & Peragakan
+                    </button>
+
+                    <!-- Status Bar -->
+                    <div class="status-bar">
+                        <div id="status-dot" class="status-dot waiting"></div>
+                        <div id="status-text" class="status-text">Siap menerjemahkan teks.</div>
+                    </div>
+                </div>
+
+                <!-- Result Panel -->
+                <div id="result-panel" class="result-panel" style="display: none;">
+                    <h3>Hasil Analisis Kata</h3>
+                    <div class="result-stats">
+                        <div class="result-stat">
+                            <span class="label">Total Kata</span>
+                            <span class="value" id="stat-total-words">0</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="label">Kata Terpetakan</span>
+                            <span class="value" id="stat-mapped-words">0</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="label">Estimasi Durasi</span>
+                            <span class="value" id="stat-duration">0s</span>
+                        </div>
+                    </div>
+                    <div class="word-mapping-list" id="word-mapping-list"></div>
+                </div>
+            </div>
+
+            <!-- Right Column: 3D Avatar Viewer -->
+            <div class="studio-right">
+                <div class="viewer-panel">
+                    <div class="viewer-header">
+                        <h3>Avatar 3D Preview</h3>
+                        <div class="viewer-controls">
+                            <button type="button" class="view-btn active" data-view="front" title="Tampak Depan">
+                                <i data-lucide="user"></i>
+                            </button>
+                            <button type="button" class="view-btn" data-view="side" title="Tampak Samping">
+                                <i data-lucide="arrow-right-left"></i>
+                            </button>
+                            <button type="button" class="view-btn" data-view="close" title="Fokus Wajah/Dada">
+                                <i data-lucide="zoom-in"></i>
+                            </button>
+                            <button type="button" class="view-btn" data-view="hands" title="Fokus Tangan">
+                                <i data-lucide="hand"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3D Canvas -->
+                    <div class="viewer-canvas-container">
+                        <canvas id="avatar-canvas"></canvas>
+                    </div>
+
+                    <!-- Playback Controls -->
+                    <div class="playback-controls">
+                        <button type="button" id="btn-play" class="play-btn" title="Putar/Jeda">
+                            <i data-lucide="play" id="play-icon"></i>
+                        </button>
+                        <button type="button" id="btn-replay" class="btn btn-outline btn-sm" title="Ulangi dari Awal">
+                            <i data-lucide="rotate-ccw"></i> Ulangi
+                        </button>
+                        <button type="button" id="btn-stop" class="btn btn-outline btn-sm" title="Hentikan">
+                            <i data-lucide="square"></i> Stop
+                        </button>
+
+                        <div class="speed-control">
+                            <label for="speed-select">Kecepatan:</label>
+                            <select id="speed-select" class="speed-select">
+                                <option value="0.5">0.5x</option>
+                                <option value="0.75">0.75x</option>
+                                <option value="1" selected>1.0x</option>
+                                <option value="1.25">1.25x</option>
+                                <option value="1.5">1.5x</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Segment Container -->
+                    <div class="timeline-container">
+                        <div class="timeline-label">Rangkaian Isyarat:</div>
+                        <div id="timeline-track" class="timeline-track">
+                            <div class="timeline-segment"
+                                style="flex: 1; text-align: center; color: var(--gray-500); padding: 10px;">
+                                Klik "Terjemahkan & Peragakan" untuk memuat rangkaian animasi
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kontrol Muka & Tangan BISINDO (Live Coding Sandbox) -->
+                <div class="developer-sandbox-panel">
+                    <div class="sandbox-header">
+                        <div class="sandbox-title">
+                            <i data-lucide="code-2"></i>
+                            <div>
+                                <h4>Kontrol Muka & Tangan BISINDO (Live Coding Sandbox)</h4>
+                                <p>Coba langsung instruksi coding ekspresi wajah & tangan di mulut/kepala secara
+                                    interaktif.</p>
+                            </div>
+                        </div>
+                        <span class="badge badge-success"
+                            style="background: rgba(16, 185, 129, 0.2); color: #34D399; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;">API
+                            Ready</span>
+                    </div>
+
+                    <div class="sandbox-grid">
+                        <!-- 1. Muka & Non-Manual Markers (NMM) BISINDO -->
+                        <div class="sandbox-col">
+                            <label class="sandbox-label"><i data-lucide="smile"></i> Gerakan & Ekspresi Muka
+                                BISINDO:</label>
+                            <div class="sandbox-buttons">
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="expr"
+                                    data-val="tanya_wh"
+                                    title="Alis berkerut untuk kalimat tanya Siapa/Apa/Kapan/Dimana">
+                                    🤨 Alis Turun (Tanya WH)
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="expr"
+                                    data-val="tanya_yesno" title="Alis naik untuk pertanyaan Apakah...?">
+                                    😲 Alis Naik (Tanya Ya/Tidak)
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="expr"
+                                    data-val="senang" title="Senyum ramah khas Prof. Hanan">
+                                    😊 Senyum Ramah
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="mouth" data-val="open"
+                                    title="Membuka mulut artikulasi">
+                                    🗣️ Buka Mulut (Bicara)
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="mouth" data-val="o"
+                                    title="Bibir membulat 'O'">
+                                    😮 Mulut 'O'
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="blink"
+                                    title="Berkedip natural">
+                                    😉 Kedip Mata
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="nod"
+                                    title="Mengangguk 2 kali untuk Ya">
+                                    🙆‍♀️ Angguk (Ya)
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="shake"
+                                    title="Menggeleng 2 kali untuk Tidak">
+                                    🙅‍♀️ Geleng (Tidak)
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="expr"
+                                    data-val="netral" title="Wajah kembali netral">
+                                    😐 Netral
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="skin"
+                                    data-val="#FFFFFF" title="Warna kulit putih bersih">
+                                    ✨ Kulit Putih Bersih
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 2. Posisi Tangan di Wajah & Kepala -->
+                        <div class="sandbox-col">
+                            <label class="sandbox-label"><i data-lucide="hand"></i> Posisi Tangan di Wajah &
+                                Kepala:</label>
+                            <div class="sandbox-buttons">
+                                <button type="button" class="btn btn-sm btn-sandbox btn-sandbox-highlight"
+                                    data-action="sign_eat"
+                                    title="Gerakan lengkap BISINDO Makan: Tangan menjepit tepat di depan mulut menyuap 2 kali sambil mengunyah">
+                                    🍽️ Makan (Di Depan Mulut & Mengunyah)
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="hand" data-loc="mouth"
+                                    data-shape="pinch" title="Tangan menjepit tepat di depan mulut">
+                                    👄 Suap ke Mulut
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="hand" data-loc="mouth"
+                                    data-shape="cup" title="Tangan memegang gelas ke mulut">
+                                    🥤 Ke Mulut (Minum)
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox btn-sandbox-highlight"
+                                    data-action="sign_thankyou"
+                                    title="Gerakan lengkap BISINDO: Telapak tangan dominan menyentuh dagu lalu bergerak ke depan dan bawah menuju lawan bicara">
+                                    🙏 Terima Kasih (Dagu ➔ Depan Bawah)
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="hand" data-loc="chin"
+                                    data-shape="flat" title="Tahap 1: Telapak tangan dominan menyentuh dagu">
+                                    1️⃣ Sentuh Dagu
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="hand"
+                                    data-loc="front_down" data-shape="flat"
+                                    title="Tahap 2: Gerakkan tangan ke arah depan dan bawah menuju lawan bicara">
+                                    2️⃣ Depan & Bawah (Lawan Bicara)
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="hand"
+                                    data-loc="forehead" data-shape="point" title="Telunjuk menyentuh dahi">
+                                    💡 Ke Dahi (Pintar/Tahu)
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="hand"
+                                    data-loc="temple" data-shape="point" title="Telunjuk mengetuk pelipis">
+                                    🧠 Ke Pelipis (Paham/Pikir)
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="hand" data-loc="cheek"
+                                    data-shape="open" title="Telapak tangan lembut di samping pipi">
+                                    👩 Ke Pipi (Ibu/Tidur)
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="hand" data-loc="chest"
+                                    data-shape="point" title="Telunjuk menunjuk ke dada sendiri">
+                                    ❤️ Ke Dada (Saya)
+                                </button>
+                                <button type="button" class="btn btn-sm btn-sandbox" data-action="hand" data-loc="rest"
+                                    data-shape="open" title="Tangan santai di samping">
+                                    ✨ Posisi Siap
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Code Preview (Sesuai instruksi coding user) -->
+                    <div class="sandbox-code-box">
+                        <div class="code-box-header">
+                            <span><i data-lucide="terminal"></i> Instruksi Coding JavaScript Realtime:</span>
+                            <button type="button" id="btn-copy-code" class="btn-copy" title="Salin Kode"><i
+                                    data-lucide="copy"></i> Salin Kode</button>
+                        </div>
+                        <pre><code id="live-code-snippet">// Klik salah satu tombol di atas atau jalankan instruksi ini di codingan:
+avatar.setExpression('senang');
+avatar.poseHand('right', 'mouth', 'pinch');</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts with Cache-Buster -->
+    <script src="js/avatar.js?v=20261127_02"></script>
+    <script src="js/translator.js?v=20261127_02"></script>
+    <script src="js/timeline.js?v=20261127_02"></script>
+    <script src="js/app.js?v=20261127_02"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun — SignTo3D</title>
+    <meta name="description" content="Daftar akun SignTo3D.">
+    
+    <!-- Favicon / Logo Tab Web -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/images/favicon-192x192.png">
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <meta name="theme-color" content="#2563EB">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-layout">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="nav-brand" style="justify-content: center; margin-bottom: 1.5rem;">
+                <div class="nav-logo"><i data-lucide="hand-metal"></i></div>
+                <div class="nav-brand-text">Sign<span>To3D</span></div>
+            </div>
+            <h1>Buat Akun Baru</h1>
+            <p>Bergabung untuk akses penuh fitur kamus dan studio</p>
+        </div>
+
+        <form id="register-form">
+            <div class="form-group">
+                <label for="name">Nama Lengkap</label>
+                <input type="text" id="name" class="form-input" placeholder="Nama Anda" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="reg-username">Username</label>
+                <input type="text" id="reg-username" class="form-input" placeholder="Pilih username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="reg-email">Email</label>
+                <input type="email" id="reg-email" class="form-input" placeholder="nama@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="reg-password">Kata Sandi</label>
+                <input type="password" id="reg-password" class="form-input" placeholder="Minimal 8 karakter" minlength="8" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit">
+                Daftar Sekarang
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Sudah memiliki akun? <a href="login.html">Masuk di sini</a>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Pendaftaran berhasil! Mengarahkan ke studio...');
+            window.location.href = 'studio.html';
+        });
+    </script>
+</body>
+</html>

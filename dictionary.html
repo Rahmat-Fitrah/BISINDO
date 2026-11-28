@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamus Bahasa Isyarat — SignTo3D</title>
+    <meta name="description"
+        content="Kamus kosakata bahasa isyarat BISINDO dan SIBI lengkap dengan deskripsi gerakan tangan dan avatar 3D.">
+
+    <!-- Favicon / Logo Tab Web -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/images/favicon-192x192.png">
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <meta name="theme-color" content="#2563EB">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css?v=20261125_03">
+</head>
+
+<body class="dictionary-layout">
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo">
+                <i data-lucide="hand-metal"></i>
+            </div>
+            <div class="nav-brand-text">Sign<span>To3D</span></div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="studio.html">Studio 3D</a></li>
+            <li><a href="dictionary.html" class="active">Kamus Isyarat</a></li>
+            <li><a href="history.html">Riwayat</a></li>
+            <li><a href="about.html">Tentang</a></li>
+        </ul>
+
+        <div class="nav-auth">
+            <a href="studio.html" class="btn btn-primary btn-sm">
+                <i data-lucide="sparkles"></i> Buka Studio
+            </a>
+        </div>
+    </nav>
+
+    <!-- Dictionary Content -->
+    <main class="dictionary-container">
+        <div class="section-header" style="text-align: left; margin-bottom: 1.5rem;">
+            <span class="section-label">Kamus Kosakata BISINDO</span>
+            <h2>Daftar Kosakata Bahasa Isyarat Indonesia (BISINDO)</h2>
+            <p>Kosa kata dan contoh kalimat terstandarisasi untuk komunikasi sehari-hari.</p>
+        </div>
+
+        <!-- Info Card BISINDO -->
+        <div
+            style="background: white; border: 1px solid var(--primary-100, #dbeafe); border-left: 4px solid var(--primary-500, #3b82f6); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin-bottom: 1.5rem; font-size: 0.875rem; color: var(--gray-700); line-height: 1.6;">
+            <strong>Catatan BISINDO:</strong> BISINDO adalah bahasa visual sehingga teks tidak bisa sepenuhnya
+            menggambarkan gerakannya. Pada contoh kalimat, tulisan kapital adalah <em>gloss</em> (urutan isyarat yang
+            digunakan). Kata tanya biasanya diletakkan di akhir kalimat dan disertai ekspresi wajah karena ekspresi
+            wajah merupakan bagian penting dari tata bahasanya.
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <div class="search-wrapper">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="dict-search" class="search-input"
+                    placeholder="Cari kata isyarat atau contoh (contoh: halo, makan, siapa, terima kasih)...">
+            </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="category-filters" id="category-filters">
+            <button class="category-tag active" data-category="all">Semua (30)</button>
+            <button class="category-tag" data-category="salam">Salam & Sopan Santun</button>
+            <button class="category-tag" data-category="kata_ganti">Kata Ganti & Pertanyaan</button>
+            <button class="category-tag" data-category="keluarga">Keluarga</button>
+            <button class="category-tag" data-category="kegiatan">Kegiatan Sehari-hari</button>
+            <button class="category-tag" data-category="perasaan">Perasaan & Keadaan</button>
+        </div>
+
+        <!-- Dictionary Grid -->
+        <div class="dictionary-grid" id="dict-grid">
+            <!-- Dynamically populated -->
+        </div>
+    </main>
+
+    <script>
+        const DICT_DATA = [
+            // 1. Salam dan sopan santun
+            { word: 'Halo', category: 'salam', catLabel: 'Salam & Sopan Santun', desc: 'Lambaian tangan atau sentuhan ringan di dahi lalu ke depan.', example: 'HALO, SAYA Hanan = "Halo, saya hanan."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Terima kasih', category: 'salam', catLabel: 'Salam & Sopan Santun', desc: 'Letakkan telapak tangan dominan menyentuh dagu, kemudian gerakkan tangan tersebut ke arah depan dan bawah menuju lawan bicara.', example: 'TERIMA-KASIH BANTU = "Terima kasih sudah membantu."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Maaf', category: 'salam', catLabel: 'Salam & Sopan Santun', desc: 'Gerakan tangan di depan dada.', example: 'MAAF, SAYA TERLAMBAT = "Maaf, saya terlambat."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Tolong', category: 'salam', catLabel: 'Salam & Sopan Santun', desc: 'Gerakan meminta bantuan dengan tangan terbuka.', example: 'TOLONG SAYA = "Tolong saya."', hand: '2 tangan', anim: true },
+            { word: 'Selamat pagi', category: 'salam', catLabel: 'Salam & Sopan Santun', desc: 'Isyarat SELAMAT + PAGI (tangan dibuka di depan dada lalu tangan kanan naik ke atas).', example: 'SELAMAT PAGI, KAMU BAIK? = "Selamat pagi, apa kabar?"', hand: '2 tangan & 1 tangan', anim: true },
+
+            // 2. Kata ganti dan pertanyaan
+            { word: 'Saya', category: 'kata_ganti', catLabel: 'Kata Ganti & Pertanyaan', desc: 'Menunjuk dada sendiri.', example: 'SAYA TULI = "Saya Tuli."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Kamu', category: 'kata_ganti', catLabel: 'Kata Ganti & Pertanyaan', desc: 'Menunjuk lawan bicara.', example: 'KAMU MAU MINUM? = "Kamu mau minum?"', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Siapa', category: 'kata_ganti', catLabel: 'Kata Ganti & Pertanyaan', desc: 'Isyarat tanya, alis dinaikkan/dikerutkan.', example: 'KAMU NAMA SIAPA = "Siapa namamu?"', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Apa', category: 'kata_ganti', catLabel: 'Kata Ganti & Pertanyaan', desc: 'Kedua telapak tangan terbuka menghadap atas.', example: 'ITU APA = "Itu apa?"', hand: '2 tangan', anim: true },
+            { word: 'Di mana', category: 'kata_ganti', catLabel: 'Kata Ganti & Pertanyaan', desc: 'Gerakan mencari dengan tangan.', example: 'TOILET DI-MANA = "Toilet di mana?"', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Kapan', category: 'kata_ganti', catLabel: 'Kata Ganti & Pertanyaan', desc: 'Isyarat tanya waktu.', example: 'KAMU PULANG KAPAN = "Kapan kamu pulang?"', hand: '1 tangan (kanan)', anim: true },
+
+            // 3. Keluarga
+            { word: 'Ibu', category: 'keluarga', catLabel: 'Keluarga', desc: 'Sentuhan jari di pipi atau dagu melambangkan kelembutan seorang ibu.', example: 'IBU MASAK = "Ibu memasak."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Ayah', category: 'keluarga', catLabel: 'Keluarga', desc: 'Isyarat bentuk kumis di atas bibir bergerak ke samping.', example: 'AYAH KERJA = "Ayah bekerja."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Kakak', category: 'keluarga', catLabel: 'Keluarga', desc: 'Telapak tangan mendatar digerakkan ke atas tanda orang yang lebih tinggi/tua.', example: 'SAYA PUNYA KAKAK DUA = "Saya punya dua kakak."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Adik', category: 'keluarga', catLabel: 'Keluarga', desc: 'Telapak tangan mendatar digerakkan ke bawah tanda lebih muda/kecil.', example: 'ADIK TIDUR = "Adik tidur."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Teman', category: 'keluarga', catLabel: 'Keluarga', desc: 'Kedua jari telunjuk saling mengait / bergandengan di depan dada.', example: 'DIA TEMAN SAYA = "Dia teman saya."', hand: '2 tangan', anim: true },
+
+            // 4. Kegiatan sehari-hari
+            { word: 'Makan', category: 'kegiatan', catLabel: 'Kegiatan Sehari-hari', desc: 'Tangan bentuk menjepit di depan mulut menyuap 2 kali sambil mengunyah.', example: 'SAYA MAKAN NASI SUDAH = "Saya sudah makan nasi."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Minum', category: 'kegiatan', catLabel: 'Kegiatan Sehari-hari', desc: 'Tangan seperti memegang gelas tepat ke depan mulut sambil kepala sedikit mendongak.', example: 'ADIK MINUM AIR = "Adik minum air."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Tidur', category: 'kegiatan', catLabel: 'Kegiatan Sehari-hari', desc: 'Telapak tangan di pipi, kepala miring santai.', example: 'SAYA MAU TIDUR = "Saya mau tidur."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Mandi', category: 'kegiatan', catLabel: 'Kegiatan Sehari-hari', desc: 'Tangan menggosok badan bergantian.', example: 'KAKAK MANDI = "Kakak mandi."', hand: '2 tangan', anim: true },
+            { word: 'Belajar', category: 'kegiatan', catLabel: 'Kegiatan Sehari-hari', desc: 'Gerakan mengambil ilmu ke kepala.', example: 'KAMI BELAJAR BISINDO = "Kami belajar BISINDO."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Kerja', category: 'kegiatan', catLabel: 'Kegiatan Sehari-hari', desc: 'Gerakan kedua tangan bergantian.', example: 'AYAH KERJA KANTOR = "Ayah bekerja di kantor."', hand: '2 tangan', anim: true },
+            { word: 'Pergi', category: 'kegiatan', catLabel: 'Kegiatan Sehari-hari', desc: 'Tangan bergerak menjauh.', example: 'SAYA PERGI SEKOLAH = "Saya pergi ke sekolah."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Pulang', category: 'kegiatan', catLabel: 'Kegiatan Sehari-hari', desc: 'Tangan bergerak mendekat ke badan.', example: 'KAMU PULANG KAPAN = "Kapan kamu pulang?"', hand: '1 tangan (kanan)', anim: true },
+
+            // 5. Perasaan dan keadaan
+            { word: 'Senang', category: 'perasaan', catLabel: 'Perasaan & Keadaan', desc: 'Telapak tangan melingkar lembut di depan dada sambil tersenyum.', example: 'SAYA SENANG KETEMU KAMU = "Saya senang bertemu kamu."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Sedih', category: 'perasaan', catLabel: 'Perasaan & Keadaan', desc: 'Jari telunjuk mengusap pipi ke bawah melambangkan air mata.', example: 'DIA SEDIH = "Dia sedih."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Lapar', category: 'perasaan', catLabel: 'Perasaan & Keadaan', desc: 'Telapak tangan mengusap perut berputar.', example: 'SAYA LAPAR = "Saya lapar."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Capek', category: 'perasaan', catLabel: 'Perasaan & Keadaan', desc: 'Kedua tangan turun lemas / mengusap dahi lelah.', example: 'SAYA CAPEK, MAU ISTIRAHAT = "Saya capek, mau istirahat."', hand: '2 tangan', anim: true },
+            { word: 'Paham', category: 'perasaan', catLabel: 'Perasaan & Keadaan', desc: 'Jari telunjuk mengetuk pelipis tanda mengerti.', example: 'SAYA PAHAM = "Saya mengerti."', hand: '1 tangan (kanan)', anim: true },
+            { word: 'Tidak paham', category: 'perasaan', catLabel: 'Perasaan & Keadaan', desc: 'Isyarat paham lalu tangan mengibas ke samping sambil menggeleng.', example: 'SAYA TIDAK-PAHAM, ULANG = "Saya tidak mengerti, tolong ulangi."', hand: '1 tangan (kanan)', anim: true }
+        ];
+
+        const dictGrid = document.getElementById('dict-grid');
+        const searchInput = document.getElementById('dict-search');
+        const categoryFilters = document.querySelectorAll('.category-tag');
+
+        let currentCat = 'all';
+        let searchQuery = '';
+
+        function renderDictionary() {
+            dictGrid.innerHTML = '';
+            const filtered = DICT_DATA.filter(item => {
+                const matchesCat = (currentCat === 'all' || item.category === currentCat);
+                const q = searchQuery.toLowerCase();
+                const matchesSearch = item.word.toLowerCase().includes(q) ||
+                    item.desc.toLowerCase().includes(q) ||
+                    item.example.toLowerCase().includes(q) ||
+                    item.catLabel.toLowerCase().includes(q);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                dictGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--gray-500);">
+                        <i data-lucide="search-x" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>Kosakata tidak ditemukan untuk kata kunci "${searchQuery}".</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'dict-card';
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                        <h3 class="word">${item.word}</h3>
+                        <span class="anim-badge ${item.anim ? 'available' : 'unavailable'}">
+                            <i data-lucide="${item.anim ? 'check-circle' : 'clock'}" style="width: 14px; height: 14px;"></i>
+                            ${item.anim ? 'Animasi 3D Siap' : 'Dalam Proses'}
+                        </span>
+                    </div>
+                    <span class="category-label">${item.catLabel}</span>
+                    <p class="description"><strong>Gerakan:</strong> ${item.desc}</p>
+                    <div class="example-sentence">
+                        <strong>Contoh:</strong> ${item.example}
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--gray-100);">
+                        <span class="hand-info"><i data-lucide="hand" style="width: 14px; height: 14px;"></i> ${item.hand}</span>
+                        <a href="studio.html?word=${encodeURIComponent(item.word)}" class="btn btn-outline btn-sm" style="font-size: 0.8rem; padding: 4px 10px;">
+                            Peragakan &rarr;
+                        </a>
+                    </div>
+                `;
+                dictGrid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            renderDictionary();
+        });
+
+        categoryFilters.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryFilters.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCat = btn.dataset.category;
+                renderDictionary();
+            });
+        });
+
+        renderDictionary();
+    </script>
+</body>
+
+</html>

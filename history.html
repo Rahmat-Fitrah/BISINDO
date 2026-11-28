@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Terjemahan — SignTo3D</title>
+    <meta name="description" content="Riwayat terjemahan teks ke animasi bahasa isyarat.">
+
+    <!-- Favicon / Logo Tab Web -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/images/favicon-192x192.png">
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <meta name="theme-color" content="#2563EB">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css?v=20261125_03">
+</head>
+
+<body class="history-layout">
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo">
+                <i data-lucide="hand-metal"></i>
+            </div>
+            <div class="nav-brand-text">Sign<span>To3D</span></div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="studio.html">Studio 3D</a></li>
+            <li><a href="dictionary.html">Kamus Isyarat</a></li>
+            <li><a href="history.html" class="active">Riwayat</a></li>
+            <li><a href="about.html">Tentang</a></li>
+        </ul>
+
+        <div class="nav-auth">
+            <a href="studio.html" class="btn btn-primary btn-sm">
+                <i data-lucide="sparkles"></i> Terjemahkan Baru
+            </a>
+        </div>
+    </nav>
+
+    <!-- History Container -->
+    <main class="history-container">
+        <div class="history-header">
+            <div>
+                <h2>Riwayat Terjemahan</h2>
+                <p style="color: var(--gray-500); margin-top: 4px;">Daftar kalimat yang telah diterjemahkan sebelumnya.
+                </p>
+            </div>
+            <button id="btn-clear-history" class="btn btn-outline btn-sm">
+                <i data-lucide="trash-2"></i> Bersihkan
+            </button>
+        </div>
+
+        <div class="history-list" id="history-list">
+            <!-- Dynamically populated -->
+        </div>
+    </main>
+
+    <script>
+        const DEFAULT_HISTORY = [
+            { id: 1, text: 'Halo, saya Hanan', date: 'Baru saja', words: 3, mapped: 3, status: 'completed' },
+            { id: 2, text: 'Selamat pagi, kamu baik?', date: '10 menit yang lalu', words: 3, mapped: 3, status: 'completed' },
+            { id: 3, text: 'Saya senang ketemu kamu', date: '1 jam yang lalu', words: 4, mapped: 4, status: 'completed' }
+        ];
+
+        const historyList = document.getElementById('history-list');
+        const btnClear = document.getElementById('btn-clear-history');
+
+        function loadHistory() {
+            let history = [];
+            try {
+                const stored = localStorage.getItem('signto3d_history');
+                history = stored ? JSON.parse(stored) : DEFAULT_HISTORY;
+            } catch (e) {
+                history = DEFAULT_HISTORY;
+            }
+
+            if (!history || history.length === 0) {
+                historyList.innerHTML = `
+                    <div style="text-align: center; padding: 4rem 2rem; background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200);">
+                        <i data-lucide="history" style="width: 48px; height: 48px; color: var(--gray-400); margin-bottom: 1rem;"></i>
+                        <h3 style="color: var(--gray-700); margin-bottom: 0.5rem;">Belum ada riwayat terjemahan</h3>
+                        <p style="color: var(--gray-500); margin-bottom: 1.5rem;">Mulai terjemahkan kalimat pertama Anda di studio 3D sekarang.</p>
+                        <a href="studio.html" class="btn btn-primary btn-sm">Buka Studio</a>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            historyList.innerHTML = '';
+            history.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'history-item';
+                row.innerHTML = `
+                    <div class="history-status-icon ${item.status}">
+                        <i data-lucide="${item.status === 'completed' ? 'check-check' : 'alert-circle'}"></i>
+                    </div>
+                    <div class="history-content">
+                        <div class="history-text">"${item.text}"</div>
+                        <div class="history-meta">
+                            <span><i data-lucide="calendar" style="width: 14px; height: 14px; vertical-align: middle;"></i> ${item.date}</span>
+                            <span>•</span>
+                            <span>${item.mapped}/${item.words} kata terpetakan</span>
+                        </div>
+                    </div>
+                    <div class="history-actions">
+                        <a href="studio.html" class="btn btn-primary btn-sm">
+                            <i data-lucide="play" style="width: 14px; height: 14px;"></i> Putar
+                        </a>
+                    </div>
+                `;
+                historyList.appendChild(row);
+            });
+
+            lucide.createIcons();
+        }
+
+        btnClear.addEventListener('click', () => {
+            if (confirm('Yakin ingin mengosongkan riwayat terjemahan?')) {
+                localStorage.removeItem('signto3d_history');
+                historyList.innerHTML = `
+                    <div style="text-align: center; padding: 4rem 2rem; background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200);">
+                        <p style="color: var(--gray-500);">Riwayat telah dibersihkan.</p>
+                    </div>
+                `;
+            }
+        });
+
+        loadHistory();
+    </script>
+</body>
+
+</html>
