@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensor Kamera BISINDO — SignTo3D</title>
+    <meta name="description"
+        content="Deteksi gerakan tangan bahasa isyarat BISINDO secara real-time menggunakan sensor kamera dan MediaPipe 21 landmark.">
+
+    <!-- Favicon / Logo Tab Web -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/images/favicon-192x192.png">
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+    <meta name="theme-color" content="#2563EB">
+
+    <!-- Anti-cache Headers -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css?v=20261214_02">
+</head>
+
+<body class="studio-layout">
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo">
+                <i data-lucide="hand-metal"></i>
+            </div>
+            <div class="nav-brand-text">Sign<span>To3D</span></div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="studio.html">Studio 3D</a></li>
+            <li><a href="sensor.html" class="active">Sensor Kamera</a></li>
+            <li><a href="dictionary.html">Kamus Isyarat</a></li>
+            <li><a href="history.html">Riwayat</a></li>
+            <li><a href="about.html">Tentang</a></li>
+        </ul>
+
+        <div class="nav-auth">
+            <a href="login.html" class="btn btn-outline btn-sm">Masuk</a>
+        </div>
+    </nav>
+
+    <!-- Sensor Kamera Content -->
+    <main class="studio-container">
+        <div class="sensor-page-grid">
+            <!-- Left Column: Kamera Pengguna & Visualisasi 21 Landmark -->
+            <section class="hand-sensor-panel sensor-page-panel" aria-labelledby="sensor-panel-heading">
+                <div class="sensor-panel-header">
+                    <div class="sensor-panel-title">
+                        <div class="sensor-icon-badge" aria-hidden="true">
+                            <i data-lucide="camera"></i>
+                        </div>
+                        <div>
+                            <h1 id="sensor-panel-heading" class="sensor-main-title">Sensor Gerakan Tangan</h1>
+                            <p>Deteksi hingga 2 tangan (21 titik landmark) secara real-time.</p>
+                        </div>
+                    </div>
+                    <span id="sensor-status-badge" class="sensor-state-pill inactive">Tidak Aktif</span>
+                </div>
+
+                <!-- Tampilan Kamera & Visualisasi Landmark -->
+                <div class="sensor-camera-stage sensor-stage-large">
+                    <video id="sensor-video" autoplay muted playsinline width="640" height="480"></video>
+                    <canvas id="sensor-canvas" width="640" height="480"></canvas>
+                    <div id="sensor-placeholder" class="sensor-placeholder">
+                        <i data-lucide="video-off" aria-hidden="true"></i>
+                        <p>Kamera sensor belum aktif</p>
+                        <span>Klik <strong>Mulai Sensor</strong> lalu izinkan akses kamera untuk mendeteksi gerakan tangan kiri &amp; kanan.</span>
+                    </div>
+                    <span id="sensor-fps-badge" class="sensor-fps-badge">0 FPS</span>
+                </div>
+
+                <!-- Kontrol Mulai / Hentikan Sensor -->
+                <div class="sensor-controls">
+                    <button type="button" id="btn-sensor-start" class="btn btn-primary">
+                        <i data-lucide="camera" aria-hidden="true"></i> Mulai Sensor
+                    </button>
+                    <button type="button" id="btn-sensor-stop" class="btn btn-outline sensor-stop-btn" disabled>
+                        <i data-lucide="camera-off" aria-hidden="true"></i> Hentikan Sensor
+                    </button>
+                </div>
+
+                <!-- Status Sensor -->
+                <div class="status-bar sensor-status-bar">
+                    <div id="sensor-status-dot" class="sensor-dot inactive"></div>
+                    <div id="sensor-status-text" class="status-text">Tidak Aktif — Siap mendeteksi gerakan tangan.</div>
+                </div>
+            </section>
+
+            <!-- Right Column: Hasil Deteksi & Integrasi Studio BISINDO -->
+            <div class="sensor-side-stack">
+                <section class="hand-sensor-panel sensor-page-panel" aria-labelledby="sensor-result-heading">
+                    <div class="sensor-panel-header">
+                        <div class="sensor-panel-title">
+                            <div class="sensor-icon-badge" aria-hidden="true">
+                                <i data-lucide="hand"></i>
+                            </div>
+                            <div>
+                                <h2 id="sensor-result-heading" class="sensor-sub-title">Hasil Deteksi Gerakan</h2>
+                                <p>Analisis posisi tangan kiri/kanan, bentuk jari, dan arah gerakan.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sensor-results-box">
+                        <!-- Status Tangan Kiri & Kanan -->
+                        <div class="sensor-hands-grid">
+                            <div id="sensor-right-hand" class="sensor-hand-chip">
+                                <span class="hand-name">Tangan Kanan:</span>
+                                <span class="hand-val muted">Tidak terdeteksi</span>
+                            </div>
+                            <div id="sensor-left-hand" class="sensor-hand-chip">
+                                <span class="hand-name">Tangan Kiri:</span>
+                                <span class="hand-val muted">Tidak terdeteksi</span>
+                            </div>
+                        </div>
+
+                        <!-- Hasil Deteksi Utama -->
+                        <div class="sensor-detected-card">
+                            <div class="sensor-detected-top">
+                                <span class="sensor-detected-label">Isyarat BISINDO Terdeteksi:</span>
+                                <span id="sensor-confidence" class="sensor-confidence">—</span>
+                            </div>
+                            <div id="sensor-detected-sign" class="sensor-detected-sign">Belum ada deteksi</div>
+                            <p id="sensor-motion-detail" class="sensor-motion-detail">Klik "Mulai Sensor" untuk mendeteksi gerakan tangan secara real-time.</p>
+                        </div>
+
+                        <!-- Riwayat Kata Terdeteksi -->
+                        <div>
+                            <div class="sensor-mini-label">Riwayat Deteksi Terbaru:</div>
+                            <div id="sensor-recent-signs" class="sensor-recent-signs" aria-label="Riwayat deteksi isyarat terbaru">
+                                <span class="sensor-empty-note">Belum ada isyarat terekam.</span>
+                            </div>
+                        </div>
+
+                        <!-- Integrasi ke Studio 3D -->
+                        <div class="sensor-sentence-box">
+                            <div class="sensor-sentence-header">
+                                <label for="sensor-sentence-input" class="sensor-mini-label">Susun Kalimat untuk Studio 3D:</label>
+                                <div class="sensor-action-btns">
+                                    <button type="button" id="btn-sensor-add-text" class="btn btn-sm btn-sandbox" disabled>
+                                        <i data-lucide="plus" aria-hidden="true"></i> Tambah Kata
+                                    </button>
+                                    <button type="button" id="btn-sensor-clear-text" class="btn btn-sm btn-sandbox">
+                                        <i data-lucide="trash-2" aria-hidden="true"></i> Bersihkan
+                                    </button>
+                                </div>
+                            </div>
+                            <textarea id="sensor-sentence-input" class="text-input sensor-sentence-textarea" rows="2"
+                                placeholder="Kata isyarat yang terdeteksi dapat dikumpulkan di sini..."></textarea>
+                            <button type="button" id="btn-sensor-open-studio" class="btn btn-primary generate-btn">
+                                <i data-lucide="sparkles" aria-hidden="true"></i> Peragakan di Studio 3D
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Panduan Gerakan yang Didukung -->
+                <section class="hand-sensor-panel sensor-page-panel" aria-labelledby="sensor-guide-heading">
+                    <h2 id="sensor-guide-heading" class="sensor-sub-title" style="margin-bottom: 0.75rem;">Panduan Gerakan yang Dikenali</h2>
+                    <div class="sensor-guide-grid">
+                        <div class="sensor-guide-item">
+                            <strong>Halo</strong>
+                            <span>Tangan terbuka melambai kiri-kanan</span>
+                        </div>
+                        <div class="sensor-guide-item">
+                            <strong>Terima Kasih</strong>
+                            <span>Telapak rata turun dari dagu ke bawah</span>
+                        </div>
+                        <div class="sensor-guide-item">
+                            <strong>Makan</strong>
+                            <span>Jari menguncup (pinch) di depan mulut</span>
+                        </div>
+                        <div class="sensor-guide-item">
+                            <strong>Minum</strong>
+                            <span>Bentuk memegang gelas (C) di depan mulut</span>
+                        </div>
+                        <div class="sensor-guide-item">
+                            <strong>Saya / Kamu</strong>
+                            <span>Telunjuk di dada (Saya) atau depan (Kamu)</span>
+                        </div>
+                        <div class="sensor-guide-item">
+                            <strong>Tolong / Apa / Teman</strong>
+                            <span>Gerakan 2 tangan terbuka atau telunjuk berdekatan</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="sensor-live-region" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <!-- Modular Sensor & Sign Recognition Scripts -->
+    <script src="js/hand-sensor.js?v=20261214_02"></script>
+    <script src="js/sign-recognizer.js?v=20261214_02"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

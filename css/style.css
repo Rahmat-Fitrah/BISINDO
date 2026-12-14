@@ -2018,6 +2018,478 @@ img {
     gap: 10px;
 }
 
+/* ── Hand Motion Sensor Panel ── */
+.visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+}
+
+.hand-sensor-panel {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    backdrop-filter: blur(20px);
+}
+
+.sensor-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.sensor-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sensor-icon-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-md);
+    background: rgba(59, 130, 246, 0.16);
+    border: 1px solid rgba(59, 130, 246, 0.32);
+    color: var(--primary-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sensor-icon-badge svg {
+    width: 20px;
+    height: 20px;
+}
+
+.sensor-panel-title h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 2px;
+}
+
+.sensor-panel-title p {
+    font-size: 0.82rem;
+    color: var(--gray-400);
+}
+
+.sensor-state-pill {
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.sensor-state-pill.inactive {
+    background: rgba(148, 163, 184, 0.15);
+    color: var(--gray-300);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.sensor-state-pill.loading {
+    background: rgba(245, 158, 11, 0.18);
+    color: #FBBF24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.sensor-state-pill.active {
+    background: rgba(16, 185, 129, 0.18);
+    color: #34D399;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.sensor-state-pill.error {
+    background: rgba(239, 68, 68, 0.18);
+    color: #F87171;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.sensor-camera-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #0B1120;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+#sensor-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+#sensor-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.sensor-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.25rem;
+    background: radial-gradient(circle at center, rgba(30, 41, 59, 0.85) 0%, rgba(11, 17, 32, 0.96) 100%);
+    color: var(--gray-400);
+    gap: 6px;
+}
+
+.sensor-placeholder svg {
+    width: 36px;
+    height: 36px;
+    color: var(--gray-500);
+    margin-bottom: 4px;
+}
+
+.sensor-placeholder p {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--gray-200);
+}
+
+.sensor-placeholder span {
+    font-size: 0.8rem;
+    color: var(--gray-400);
+    max-width: 280px;
+}
+
+.sensor-fps-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--gray-200);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+}
+
+.sensor-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sensor-controls .btn {
+    flex: 1;
+    min-width: 140px;
+}
+
+.sensor-stop-btn {
+    color: var(--gray-200);
+    border-color: rgba(239, 68, 68, 0.55);
+}
+
+.sensor-stop-btn:hover:not(:disabled) {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: var(--error);
+    color: white;
+}
+
+.sensor-status-bar {
+    margin-top: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.sensor-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--gray-500);
+}
+
+.sensor-dot.inactive {
+    background: var(--gray-500);
+}
+
+.sensor-dot.loading {
+    background: var(--warning);
+    animation: pulse 0.9s ease-in-out infinite;
+}
+
+.sensor-dot.active {
+    background: var(--success);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
+    animation: pulse 1.8s ease-in-out infinite;
+}
+
+.sensor-dot.error {
+    background: var(--error);
+}
+
+.sensor-results-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sensor-hands-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.sensor-hand-chip {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 0.78rem;
+    color: var(--gray-300);
+    line-height: 1.4;
+}
+
+.sensor-hand-chip.detected {
+    border-color: rgba(59, 130, 246, 0.45);
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.sensor-hand-chip .hand-name {
+    font-weight: 600;
+    color: var(--gray-200);
+    display: block;
+}
+
+.sensor-hand-chip .hand-val.muted {
+    color: var(--gray-500);
+}
+
+.sensor-detected-card {
+    background: rgba(11, 17, 32, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+}
+
+.sensor-detected-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.sensor-detected-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gray-400);
+    font-weight: 600;
+}
+
+.sensor-confidence {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--primary-300);
+}
+
+.sensor-detected-sign {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gray-400);
+    margin-bottom: 2px;
+}
+
+.sensor-detected-sign.has-detection {
+    color: #34D399;
+}
+
+.sensor-motion-detail {
+    font-size: 0.8rem;
+    color: var(--gray-400);
+}
+
+.sensor-integration-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sensor-sync-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--gray-300);
+    cursor: pointer;
+}
+
+.sensor-sync-toggle input[type="checkbox"] {
+    accent-color: var(--primary-500);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.sensor-action-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.sensor-recent-signs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sensor-recent-chip {
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #6EE7B7;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.sensor-recent-chip:hover {
+    background: rgba(16, 185, 129, 0.28);
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .sensor-hands-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Dedicated Sensor Page Layout */
+.sensor-page-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.sensor-page-panel {
+    margin-top: 0;
+}
+
+.sensor-side-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.sensor-main-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 2px;
+}
+
+.sensor-sub-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 2px;
+}
+
+.sensor-mini-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.sensor-empty-note {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+}
+
+.sensor-sentence-box {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sensor-sentence-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sensor-sentence-textarea {
+    min-height: 76px;
+}
+
+.sensor-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.sensor-guide-item {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+}
+
+.sensor-guide-item strong {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--primary-300);
+    margin-bottom: 2px;
+}
+
+.sensor-guide-item span {
+    font-size: 0.78rem;
+    color: var(--gray-400);
+    line-height: 1.4;
+}
+
+@media (max-width: 1024px) {
+    .sensor-page-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .sensor-guide-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ── Responsive ── */
 @media (max-width: 1024px) {
     .studio-grid {
